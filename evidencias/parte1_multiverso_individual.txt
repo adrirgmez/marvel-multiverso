@@ -1,0 +1,173 @@
+
+# ---- MISION 0 - La linea temporal original ----
+$ mkdir marvel-multiverso; cd marvel-multiverso
+$ (marvel-multiverso) git init -b main
+Initialized empty Git repository in C:/Users/adria/OneDrive/Desktop/Tareas/Practica-Marvel-Git/marvel-multiverso/.git/
+$ (editor) guardar README.md
+$ (editor) guardar personajes/vengadores.txt
+$ (marvel-multiverso) git add .
+$ (marvel-multiverso) git commit -m "Inicio de la linea temporal Tierra-616"
+[main (root-commit) d0326ab] Inicio de la linea temporal Tierra-616
+ 2 files changed, 19 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 personajes/vengadores.txt
+$ (marvel-multiverso) git status
+On branch main
+nothing to commit, working tree clean
+$ (marvel-multiverso) git log --oneline
+d0326ab Inicio de la linea temporal Tierra-616
+$ (marvel-multiverso) git branch
+* main
+
+# ---- MISION 1 - El universo de Iron Man ----
+$ (marvel-multiverso) git switch -c universo-ironman
+Switched to a new branch 'universo-ironman'
+$ (marvel-multiverso) git branch
+  main
+* universo-ironman
+$ (editor) anadir contenido a personajes/vengadores.txt
+$ (marvel-multiverso) git add .
+$ (marvel-multiverso) git commit -m "Iron Man desarrolla Mark 85"
+[universo-ironman 42d2ce8] Iron Man desarrolla Mark 85
+ 1 file changed, 6 insertions(+)
+$ (marvel-multiverso) git switch main
+Switched to branch 'main'
+
+# ---- Investigacion 1a: contenido de vengadores.txt en main ----
+$ cat personajes/vengadores.txt
+VENGADORES ORIGINALES
+
+- Iron Man
+- Capitan America
+- Thor
+- Hulk
+- Viuda Negra
+- Ojo de Halcon
+$ (marvel-multiverso) git switch universo-ironman
+Switched to branch 'universo-ironman'
+
+# ---- Investigacion 1b: contenido de vengadores.txt en universo-ironman ----
+$ cat personajes/vengadores.txt
+VENGADORES ORIGINALES
+
+- Iron Man
+- Capitan America
+- Thor
+- Hulk
+- Viuda Negra
+- Ojo de Halcon
+
+UNIVERSO IRON MAN
+
+Tony Stark ha creado la armadura Mark 85.
+Nuevo reactor con nanotecnologia avanzada.
+Nueva arma experimental contra Thanos.
+
+# ---- MISION 2 - El universo del Capitan America ----
+$ (marvel-multiverso) git switch main
+Switched to branch 'main'
+$ (marvel-multiverso) git switch -c universo-capitan
+Switched to a new branch 'universo-capitan'
+$ (editor) guardar personajes/capitan.txt
+$ (marvel-multiverso) git add .
+$ (marvel-multiverso) git commit -m "Capitan America organiza la resistencia"
+[universo-capitan a1b345a] Capitan America organiza la resistencia
+ 1 file changed, 7 insertions(+)
+ create mode 100644 personajes/capitan.txt
+$ (marvel-multiverso) git branch
+  main
+* universo-capitan
+  universo-ironman
+$ (marvel-multiverso) git log --oneline --all --graph --decorate
+* a1b345a (HEAD -> universo-capitan) Capitan America organiza la resistencia
+| * 42d2ce8 (universo-ironman) Iron Man desarrolla Mark 85
+|/  
+* d0326ab (main) Inicio de la linea temporal Tierra-616
+
+# ---- MISION 3 - El universo de Thor ----
+$ (marvel-multiverso) git switch main
+Switched to branch 'main'
+$ (marvel-multiverso) git switch -c universo-thor
+Switched to a new branch 'universo-thor'
+$ (editor) guardar personajes/thor.txt
+$ (marvel-multiverso) git add personajes/thor.txt
+$ (marvel-multiverso) git commit -m "Thor llega con Stormbreaker"
+[universo-thor f4281d9] Thor llega con Stormbreaker
+ 1 file changed, 5 insertions(+)
+ create mode 100644 personajes/thor.txt
+$ (editor) anadir contenido a personajes/thor.txt
+$ (marvel-multiverso) git add personajes/thor.txt
+$ (marvel-multiverso) git commit -m "Thor obtiene una nueva habilidad contra Thanos"
+[universo-thor 63e364e] Thor obtiene una nueva habilidad contra Thanos
+ 1 file changed, 4 insertions(+)
+$ (marvel-multiverso) git branch
+  main
+  universo-capitan
+  universo-ironman
+* universo-thor
+$ (marvel-multiverso) git log --oneline --all --graph --decorate
+* a1b345a (universo-capitan) Capitan America organiza la resistencia
+| * 63e364e (HEAD -> universo-thor) Thor obtiene una nueva habilidad contra Thanos
+| * f4281d9 Thor llega con Stormbreaker
+|/  
+| * 42d2ce8 (universo-ironman) Iron Man desarrolla Mark 85
+|/  
+* d0326ab (main) Inicio de la linea temporal Tierra-616
+
+# ---- MISION 4 - Doctor Strange reune las realidades ----
+$ (marvel-multiverso) git switch main
+Switched to branch 'main'
+$ (marvel-multiverso) git merge universo-capitan
+Updating d0326ab..a1b345a
+Fast-forward
+ personajes/capitan.txt | 7 +++++++
+ 1 file changed, 7 insertions(+)
+ create mode 100644 personajes/capitan.txt
+$ (marvel-multiverso) git merge universo-thor
+Merge made by the 'ort' strategy.
+ personajes/thor.txt | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+ create mode 100644 personajes/thor.txt
+$ (marvel-multiverso) git merge universo-ironman
+Merge made by the 'ort' strategy.
+ personajes/vengadores.txt | 6 ++++++
+ 1 file changed, 6 insertions(+)
+$ ls personajes
+capitan.txt
+thor.txt
+vengadores.txt
+$ cat personajes/vengadores.txt
+VENGADORES ORIGINALES
+
+- Iron Man
+- Capitan America
+- Thor
+- Hulk
+- Viuda Negra
+- Ojo de Halcon
+
+UNIVERSO IRON MAN
+
+Tony Stark ha creado la armadura Mark 85.
+Nuevo reactor con nanotecnologia avanzada.
+Nueva arma experimental contra Thanos.
+$ (marvel-multiverso) git log --oneline --all --graph --decorate
+*   3236e54 (HEAD -> main) Merge branch 'universo-ironman'
+|\  
+| * 42d2ce8 (universo-ironman) Iron Man desarrolla Mark 85
+* |   355d330 Merge branch 'universo-thor'
+|\ \  
+| * | 63e364e (universo-thor) Thor obtiene una nueva habilidad contra Thanos
+| * | f4281d9 Thor llega con Stormbreaker
+| |/  
+* / a1b345a (universo-capitan) Capitan America organiza la resistencia
+|/  
+* d0326ab Inicio de la linea temporal Tierra-616
+$ (marvel-multiverso) git status
+On branch main
+nothing to commit, working tree clean
+$ (marvel-multiverso) git branch
+* main
+  universo-capitan
+  universo-ironman
+  universo-thor

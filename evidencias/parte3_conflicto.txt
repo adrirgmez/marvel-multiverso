@@ -1,0 +1,158 @@
+
+# ---- PREPARACION (ALUMNO A) ----
+$ (avengers-endgame-equipo) git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+$ (editor) guardar final.txt
+$ (avengers-endgame-equipo) git add final.txt
+$ (avengers-endgame-equipo) git commit -m "Se prepara el final de Endgame"
+[main 0a6cbce] Se prepara el final de Endgame
+ 1 file changed, 6 insertions(+)
+ create mode 100644 final.txt
+$ (avengers-endgame-equipo) git push origin main
+To https://github.com/adrirgmez/avengers-endgame-equipo.git
+   f1978a5..0a6cbce  main -> main
+
+# ---- PREPARACION (ALUMNO B) ----
+$ (avengers-endgame-equipo) git pull origin main
+From https://github.com/adrirgmez/avengers-endgame-equipo
+ * branch            main       -> FETCH_HEAD
+   f1978a5..0a6cbce  main       -> origin/main
+Updating f1978a5..0a6cbce
+Fast-forward
+ final.txt | 6 ++++++
+ 1 file changed, 6 insertions(+)
+ create mode 100644 final.txt
+
+# ---- MISION 9 - ALUMNO A: final-ironman ----
+$ (avengers-endgame-equipo) git switch -c final-ironman
+Switched to a new branch 'final-ironman'
+$ (editor) guardar final.txt
+$ (avengers-endgame-equipo) git add final.txt
+$ (avengers-endgame-equipo) git commit -m "Iron Man define el final"
+[final-ironman 867c944] Iron Man define el final
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+# ---- MISION 9 - ALUMNO B: final-capitan ----
+$ (avengers-endgame-equipo) git switch -c final-capitan
+Switched to a new branch 'final-capitan'
+$ (editor) guardar final.txt
+$ (avengers-endgame-equipo) git add final.txt
+$ (avengers-endgame-equipo) git commit -m "Capitan America define el final"
+[final-capitan 565ed98] Capitan America define el final
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ (avengers-endgame-equipo) git push -u origin final-capitan
+remote: 
+remote: Create a pull request for 'final-capitan' on GitHub by visiting:        
+remote:      https://github.com/adrirgmez/avengers-endgame-equipo/pull/new/final-capitan        
+remote: 
+To https://github.com/adrirgmez/avengers-endgame-equipo.git
+ * [new branch]      final-capitan -> final-capitan
+branch 'final-capitan' set up to track 'origin/final-capitan'.
+
+# ---- MISION 9 - ALUMNO A: integra ambos finales ----
+$ (avengers-endgame-equipo) git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+$ (avengers-endgame-equipo) git merge final-ironman
+Updating 0a6cbce..867c944
+Fast-forward
+ final.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ (avengers-endgame-equipo) git fetch origin
+From https://github.com/adrirgmez/avengers-endgame-equipo
+ * [new branch]      final-capitan -> origin/final-capitan
+$ (avengers-endgame-equipo) git merge origin/final-capitan
+Auto-merging final.txt
+CONFLICT (content): Merge conflict in final.txt
+Automatic merge failed; fix conflicts and then commit the result.
+$ (avengers-endgame-equipo) git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   final.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+# ---- Archivo con marcadores de conflicto ----
+$ cat final.txt
+FINAL DE ENDGAME
+
+Villano: Thanos
+<<<<<<< HEAD
+Resultado: Iron Man derrota a Thanos
+=======
+Resultado: Capitan America derrota a Thanos
+>>>>>>> origin/final-capitan
+Destino de Iron Man: Desconocido
+Destino del universo: Incierto
+
+# ---- RESOLUCION DEL CONFLICTO ----
+$ (editor) guardar final.txt
+$ cat final.txt
+FINAL DE ENDGAME
+
+Villano: Thanos
+Resultado: Los Vengadores derrotan juntos a Thanos
+Destino de Iron Man: Desconocido
+Destino del universo: Incierto
+$ (avengers-endgame-equipo) git add final.txt
+$ (avengers-endgame-equipo) git commit -m "Resolucion del conflicto del multiverso"
+[main ec7806c] Resolucion del conflicto del multiverso
+$ (avengers-endgame-equipo) git push origin main
+To https://github.com/adrirgmez/avengers-endgame-equipo.git
+   0a6cbce..ec7806c  main -> main
+
+# ---- ALUMNO B sincroniza ----
+$ (avengers-endgame-equipo) git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+$ (avengers-endgame-equipo) git pull origin main
+From https://github.com/adrirgmez/avengers-endgame-equipo
+ * branch            main       -> FETCH_HEAD
+   0a6cbce..ec7806c  main       -> origin/main
+Updating 0a6cbce..ec7806c
+Fast-forward
+ final.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ cat final.txt
+FINAL DE ENDGAME
+
+Villano: Thanos
+Resultado: Los Vengadores derrotan juntos a Thanos
+Destino de Iron Man: Desconocido
+Destino del universo: Incierto
+
+# ---- CHECKPOINT 4 - historial final (ALUMNO A) ----
+$ ls -R
+final.txt
+README.md
+misiones\armadura.txt
+misiones\portales.txt
+misiones\stormbreaker.txt
+$ (avengers-endgame-equipo) git log --oneline --all --graph --decorate
+*   ec7806c (HEAD -> main, origin/main, origin/HEAD) Resolucion del conflicto del multiverso
+|\  
+| * 565ed98 (origin/final-capitan) Capitan America define el final
+* | 867c944 (final-ironman) Iron Man define el final
+|/  
+* 0a6cbce Se prepara el final de Endgame
+*   f1978a5 Merge remote-tracking branch 'origin/stormbreaker'
+|\  
+| * 0ba34ad (origin/stormbreaker) Thor prepara Stormbreaker para la batalla
+* | b47f934 (origin/armadura-final, armadura-final) Iron Man prepara la armadura final Mark 85
+|/  
+* f725b96 (origin/portal-strange) Doctor Strange abre portales
+* 563a462 Creacion del cuartel de los Vengadores
+$ (avengers-endgame-equipo) git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean

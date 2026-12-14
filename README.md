@@ -9,3 +9,7 @@ Los Vengadores deben reunirse.
 ## Estado
 
 Las Gemas del Infinito estan dispersas.
+
+---
+
+**Entrega de la practica:** ver [README_ENTREGA.md](README_ENTREGA.md) (capturas en `capturas/`, evidencias en `evidencias/`).
