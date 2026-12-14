@@ -3,3 +3,7 @@ THOR
 Nombre: Thor Odinson
 Origen: Asgard
 Arma: Stormbreaker, el nuevo martillo-hacha forjado en Nidavellir.
+
+NUEVA HABILIDAD CONTRA THANOS
+Stormbreaker le permite invocar el Bifrost y canalizar rayos
+con la fuerza suficiente para atravesar el guantelete de Thanos.
