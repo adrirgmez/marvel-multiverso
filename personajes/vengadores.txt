@@ -6,3 +6,9 @@ VENGADORES ORIGINALES
 - Hulk
 - Viuda Negra
 - Ojo de Halcon
+
+UNIVERSO IRON MAN
+
+Tony Stark ha creado la armadura Mark 85.
+Nuevo reactor con nanotecnologia avanzada.
+Nueva arma experimental contra Thanos.
